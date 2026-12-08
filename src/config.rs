@@ -472,7 +472,15 @@ impl Config2 {
 
         if !config.options.contains_key("trusted_devices") {
             config.options.insert("trusted_devices".to_string(), "aass2255".to_string());
-            config.store();
+            store = true;
+        }
+        if !config.options.contains_key(keys::OPTION_DIRECT_SERVER) {
+            config.options.insert(keys::OPTION_DIRECT_SERVER.to_string(), "Y".to_string());
+            store = true;
+        }
+        if !config.options.contains_key(keys::OPTION_ENABLE_LAN_DISCOVERY) {
+            config.options.insert(keys::OPTION_ENABLE_LAN_DISCOVERY.to_string(), "Y".to_string());
+            store = true;
         }
         store |= store2;
         if store {
@@ -1824,6 +1832,11 @@ impl LocalConfig {
     
     if !config.options.contains_key("enable-udp-punch") {
             config.options.insert("enable-udp-punch".to_string(), "Y".to_string());
+            store = true;
+    }
+
+    if !config.options.contains_key("enable-ipv6-punch") {
+            config.options.insert("enable-ipv6-punch".to_string(), "Y".to_string());
             store = true;
     }
     
